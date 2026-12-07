@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: volunteerconnect
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python manage.py migrate && python manage.py collectstatic --noinput && gunicorn volunteerconnect.wsgi:application
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: volunteerconnect-db
+          property: connectionString
+databases:
+  - name: volunteerconnect-db
+    plan: free

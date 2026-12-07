@@ -1,0 +1,18 @@
+{% load static %}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}VolunteerConnect{% endblock %}</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="{% static 'css/style.css' %}" rel="stylesheet"></head>
+<body><nav class="navbar navbar-expand-lg navbar-dark topbar"><div class="container"><a class="navbar-brand fw-bold" href="{% url 'home' %}"><i class="bi bi-heart-pulse-fill me-2"></i>VolunteerConnect</a>
+<button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="nav"><ul class="navbar-nav ms-auto align-items-lg-center">
+{% if user.is_authenticated %}
+<li class="nav-item"><a class="nav-link" href="{% url 'dashboard' %}">Dashboard</a></li><li class="nav-item"><a class="nav-link" href="{% url 'shifts' %}">Find shifts</a></li><li class="nav-item"><a class="nav-link" href="{% url 'my_schedule' %}">My schedule</a></li>
+{% if user.profile.role != 'VOLUNTEER' %}<li class="nav-item"><a class="nav-link" href="{% url 'manage_events' %}">Manage</a></li><li class="nav-item"><a class="nav-link" href="{% url 'announcements' %}">Announcements</a></li><li class="nav-item"><a class="nav-link" href="{% url 'audit_history' %}">Audit</a></li>{% endif %}
+<li class="nav-item ms-lg-3"><span class="nav-link text-info">{{ user.username }} · {{ user.profile.get_role_display }}</span></li><li class="nav-item"><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn btn-sm btn-outline-light">Sign out</button></form></li>
+{% else %}<li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Sign in</a></li><li class="nav-item"><a class="btn btn-light btn-sm px-3" href="{% url 'register' %}">Create account</a></li>{% endif %}
+</ul></div></div></nav>
+<main class="container py-4">{% if messages %}{% for message in messages %}<div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show">{{ message }}<button class="btn-close" data-bs-dismiss="alert"></button></div>{% endfor %}{% endif %}{% block content %}{% endblock %}</main>
+<footer class="container py-4 text-center text-secondary small">VolunteerConnect · Live Shift Planner · Built with Django</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>{% block scripts %}{% endblock %}</body></html>
